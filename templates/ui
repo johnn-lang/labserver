@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Face Recognition System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            background-color: #111;
+            color: white;
+        }
+
+        /* ===== CAMERA AREA ===== */
+        .camera-container {
+            flex: 4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: black;
+        }
+
+        .camera-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* ===== CONTROL PANEL ===== */
+        .control-panel {
+            flex: 1;
+            background-color: #1e1e1e;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            border-left: 2px solid #333;
+        }
+
+        .control-panel h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #00ffcc;
+        }
+
+        .btn {
+            padding: 15px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
+
+        .btn-add {
+            background-color: #2ecc71;
+        }
+
+        .btn-delete {
+            background-color: #e74c3c;
+        }
+
+        .btn-ban {
+            background-color: #f39c12;
+        }
+
+        .status-box {
+            margin-top: auto;
+            padding: 15px;
+            background-color: #111;
+            border-radius: 8px;
+            border: 1px solid #333;
+            font-size: 14px;
+        }
+
+        .status-title {
+            color: #00ffcc;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CAMERA -->
+    <div class="camera-container">
+        <img src="{{ url_for('video_feed') }}" alt="Camera Stream">
+    </div>
+
+    <!-- CONTROL PANEL -->
+    <div class="control-panel">
+        <h2>CONTROL PANEL</h2>
+
+        <button class="btn btn-add" onclick="addUser()">
+            ➕ Đăng ký thành viên
+        </button>
+
+        <button class="btn btn-delete" onclick="deleteUser()">
+            ❌ Xóa thành viên
+        </button>
+
+        <button class="btn btn-ban" onclick="banUser()">
+            ⏸️ Tạm đình chỉ
+        </button>
+
+        <div class="status-box">
+            <div class="status-title">Trạng thái hệ thống</div>
+            <div id="status-text">Camera đang hoạt động</div>
+        </div>
+    </div>
+
+    <script>
+        function addUser() {
+            fetch('/add_user', { method: 'POST' })
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById("status-text").innerText = data.message;
+                });
+        }
+
+        function deleteUser() {
+            fetch('/delete_user', { method: 'POST' })
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById("status-text").innerText = data.message;
+                });
+        }
+
+        function banUser() {
+            fetch('/ban_user', { method: 'POST' })
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById("status-text").innerText = data.message;
+                });
+        }
+    </script>
+
+</body>
+</html>
